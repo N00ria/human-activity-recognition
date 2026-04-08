@@ -1,0 +1,2 @@
+version,device name,recording epoch time,recording time,recording timezone,platform,appVersion,device id,sensors,sampleRateMs,standardisation,platform version
+3,iPhone 17 Pro,1774360541344,2026-03-24_13-55-41,America/Detroit,ios,1.54.3,cce49496-4790-4c00-a36f-876efebe5acb,Accelerometer|Gyroscope|Annotation|GyroscopeUncalibrated|AccelerometerUncalibrated,10|10||10|10,false,26.3.1
