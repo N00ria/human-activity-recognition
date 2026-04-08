@@ -1,0 +1,62 @@
+import os #work with folders and filepaths
+import numpy as np #work with arrays and stacking data
+import pandas as pd #ead csv files
+import torch #pytoch sensors
+from torch.utils.data import Dataset
+
+class IMUDataset(Dataset):
+    def __init__(self, root_dir, window_size=200, step=50):
+        self.samples = [] #all windows
+        self.labels = [] #alll lablel for each windwo
+
+        self.window_size = window_size
+        self.step = step
+
+        classes = sorted(
+            d for d in os.listdir(root_dir)
+            if os.path.isdir(os.path.join(root_dir, d))
+        )
+        self.label_map = {c:i for i,c in enumerate(classes)}
+
+        for label in classes:
+
+            class_dir = os.path.join(root_dir, label)
+
+            for sample in os.listdir(class_dir):
+
+                sample_dir = os.path.join(class_dir, sample)
+
+                if not os.path.isdir(sample_dir):
+                    continue
+
+                accel_file = os.path.join(sample_dir, "Accelerometer.csv")
+                gyro_file  = os.path.join(sample_dir, "Gyroscope.csv")
+
+                accel = pd.read_csv(accel_file)
+                gyro  = pd.read_csv(gyro_file)
+
+                accel = accel[['z','y','x']]
+                gyro  = gyro[['z','y','x']]
+
+                data = np.hstack([
+                    accel.values,
+                    gyro.values
+                ])
+
+                for i in range(0, len(data)-window_size, step):
+
+                    window = data[i:i+window_size]
+
+                    self.samples.append(window)
+                    self.labels.append(self.label_map[label])
+
+        self.samples = torch.tensor(np.array(self.samples)).float()
+        self.labels  = torch.tensor(self.labels).long()
+
+
+    def __len__(self):
+        return len(self.samples)
+
+
+    def __getitem__(self, idx):
+        return self.samples[idx], self.labels[idx]
