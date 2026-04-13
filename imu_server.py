@@ -79,8 +79,8 @@ async def receive_imu(request: Request):
         g = gyro[i]
 
         new_samples.append([
-            a["x"], a["y"], a["z"],
-            g["x"], g["y"], g["z"]
+            a["z"], a["y"], a["x"],
+            g["z"], g["y"], g["x"]
         ])
 
     stream_buffer.extend(new_samples)
