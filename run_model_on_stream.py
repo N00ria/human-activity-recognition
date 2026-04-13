@@ -36,7 +36,7 @@ def main():
     print("Streaming...\n")
 
     while True:
-        new_data = np.random.randn(6)
+        new_data = np.random.randn(6) * 6
         #read new data here
         stream_data.append(new_data)
         if len(stream_data) >= 50:

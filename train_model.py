@@ -65,7 +65,7 @@ def main():
     optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
 
 
-    epochs = 6
+    epochs = 3
 
 
     for epoch in range(epochs):

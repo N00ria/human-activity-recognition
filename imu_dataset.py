@@ -57,6 +57,11 @@ class IMUDataset(Dataset):
     def __len__(self):
         return len(self.samples)
 
-
     def __getitem__(self, idx):
-        return self.samples[idx], self.labels[idx]
+        x = self.samples[idx]
+
+        mean = x.mean(dim=0)
+        std = x.std(dim=0) + 1e-6
+        x = (x - mean) / std
+
+        return x, self.labels[idx]
