@@ -1,0 +1,2 @@
+version,device name,recording epoch time,recording time,recording timezone,platform,appVersion,device id,sensors,sampleRateMs,standardisation,platform version,fusion
+3,iPhone 17,1774297478759,2026-03-23_20-24-38,America/Detroit,ios,1.54,4f07e9da-b052-45f5-baea-c90017424e42,Accelerometer|Gyroscope|Watch Barometer|Annotation|GyroscopeUncalibrated|AccelerometerUncalibrated,10|10|10||10|10,false,26.3,system
