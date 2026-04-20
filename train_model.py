@@ -9,6 +9,7 @@ class IMUModel(nn.Module):
     def __init__(self, num_classes):
         super().__init__()
 
+        #CNN model
         self.net = nn.Sequential(
 
             nn.Conv1d(6, 32, kernel_size=5),
@@ -26,6 +27,7 @@ class IMUModel(nn.Module):
 
 
     def forward(self, x):
+        #reshape input
         x = x.permute(0, 2, 1)
 
         return self.net(x)
@@ -35,6 +37,7 @@ def main():
 
     root_dir = "Data"
 
+    #load dataset from folder
     dataset = IMUDataset(root_dir)
 
     print("Total samples:", len(dataset))
@@ -42,6 +45,7 @@ def main():
 
     total_size = len(dataset)
 
+    #split into train, val, and test
     train_size = int(0.7 * total_size)
     val_size   = int(0.15 * total_size)
     test_size  = total_size - train_size - val_size
@@ -51,6 +55,7 @@ def main():
         [train_size, val_size, test_size]
     )
 
+    #create dataloaders for batching
     train_loader = DataLoader(train_set, batch_size=32, shuffle=True)
     val_loader   = DataLoader(val_set, batch_size=32)
     test_loader  = DataLoader(test_set, batch_size=32)
@@ -58,10 +63,13 @@ def main():
 
     num_classes = len(dataset.label_map)
 
+    #build model
     model = IMUModel(num_classes)
 
+    #loss function for classification
     loss_fn = nn.CrossEntropyLoss()
 
+    #optimizer
     optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
 
 
@@ -74,6 +82,7 @@ def main():
 
         train_loss = 0
 
+        #training loop
         for X, y in train_loader:
 
             pred = model(X)
@@ -91,6 +100,7 @@ def main():
 
         val_loss = 0
 
+        #validation loop
         with torch.no_grad():
 
             for X, y in val_loader:
@@ -113,6 +123,7 @@ def main():
     correct = 0
     total = 0
 
+    #test model on unseen data
     with torch.no_grad():
 
         for X, y in test_loader:
@@ -129,6 +140,7 @@ def main():
     print("Test Accuracy:", correct / total)
 
 
+    #save trained model and label map
     torch.save({
         "model_state": model.state_dict(),
         "label_map": dataset.label_map
@@ -138,4 +150,5 @@ def main():
 
 
 if __name__ == "__main__":
+    #run training script
     main()
